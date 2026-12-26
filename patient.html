@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="patient">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <div id="patient-auth-gate" style="display:none; padding:48px 20px;">
+      <div class="panel" style="max-width:480px; margin:0 auto; text-align:center;">
+        <h2 class="panel-title">Patient Login Required</h2>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:16px;">Please sign in with your patient account to view appointments, medications, and lab reports.</p>
+        <a href="/login?next=/patient" class="btn btn-primary">Go to Login</a>
+      </div>
+    </div>
+
+    <div class="dash-shell" id="patient-shell" style="display:none;">
+      <aside class="dash-sidebar" aria-label="Patient Navigation">
+        <div class="dash-sidebar-head">
+          <div class="dash-role-tag">Patient Portal</div>
+          <div class="dash-user-name" id="pt-sidebar-name">Patient</div>
+          <div class="dash-user-sub" id="pt-sidebar-mrn">MRN</div>
+        </div>
+        <ul class="dash-nav" id="patient-nav">
+          <li><button type="button" class="active" data-section="dashboard">Dashboard</button></li>
+          <li><a href="/appointment">Book Appointment</a></li>
+          <li><button type="button" data-section="appointments">My Appointments</button></li>
+          <li><button type="button" data-section="medications">My Medications</button></li>
+          <li><button type="button" data-section="lab-checkups">My Lab Checkups</button></li>
+          <li><button type="button" data-section="medical-reports">My Medical Reports</button></li>
+          <li><button type="button" data-section="profile">Profile</button></li>
+          <li><button type="button" id="pt-logout-btn">Logout</button></li>
+        </ul>
+      </aside>
+
+      <div class="dash-main">
+        <!-- 1. Dashboard Overview -->
+        <section class="dash-section active" id="sec-dashboard">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title" id="pt-welcome">Welcome Back</h2>
+              <p class="dash-subtitle">Your appointments, active prescriptions, and diagnostic records at a glance.</p>
+            </div>
+            <a href="/appointment" class="btn btn-primary btn-sm">+ Book Appointment</a>
+          </div>
+          <div class="stats-grid-compact" id="pt-stats"></div>
+          <div class="panel">
+            <h3 class="panel-title">Recent Appointments</h3>
+            <div class="table-wrap" style="border:none;">
+              <table class="data-table">
+                <thead><tr><th>Reg ID</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody id="pt-dash-appts"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. My Appointments -->
+        <section class="dash-section" id="sec-appointments">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">My Appointments</h2>
+              <p class="dash-subtitle">View upcoming, completed, and cancelled consultations.</p>
+            </div>
+            <a href="/appointment" class="btn btn-primary btn-sm">+ Book New</a>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-pills" id="pt-apt-filters">
+              <button type="button" class="pill active" data-st="all">All</button>
+              <button type="button" class="pill" data-st="upcoming">Upcoming</button>
+              <button type="button" class="pill" data-st="Completed">Completed</button>
+              <button type="button" class="pill" data-st="Cancelled">Cancelled</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Registration ID</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+              <tbody id="pt-appts-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. My Medications -->
+        <section class="dash-section" id="sec-medications">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">My Medications</h2>
+              <p class="dash-subtitle">Prescribed medicines, dosage instructions, and downloadable prescriptions.</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-pills" id="pt-med-filters">
+              <button type="button" class="pill active" data-st="all">All Medications</button>
+              <button type="button" class="pill" data-st="Active">Active Medications</button>
+              <button type="button" class="pill" data-st="Completed">Completed Medications</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Medication</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Start – End</th><th>Doctor</th><th>Status</th><th>Prescription</th></tr></thead>
+              <tbody id="pt-meds-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. My Lab Checkups -->
+        <section class="dash-section" id="sec-lab-checkups">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">My Lab Checkups</h2>
+              <p class="dash-subtitle">Structured laboratory reports uploaded by our diagnostic center.</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-pills" id="pt-lab-filters">
+              <button type="button" class="pill active" data-cat="all">All Reports</button>
+              <button type="button" class="pill" data-cat="blood">Blood Tests</button>
+              <button type="button" class="pill" data-cat="urine">Urine Tests</button>
+              <button type="button" class="pill" data-cat="thyroid">Thyroid Tests</button>
+              <button type="button" class="pill" data-cat="other">Other Tests</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Report ID</th><th>Test Name</th><th>Category</th><th>Test / Report Date</th><th>Doctor &amp; Lab</th><th>Status</th><th>Result &amp; PDF</th></tr></thead>
+              <tbody id="pt-labs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. My Medical Reports (Distinct from Lab Checkups) -->
+        <section class="dash-section" id="sec-medical-reports">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">My Medical Reports</h2>
+              <p class="dash-subtitle">General consultation summaries, imaging notes, and discharge documents.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Report ID</th><th>Title</th><th>Doctor</th><th>Date</th><th>Description</th><th>Document</th></tr></thead>
+              <tbody id="pt-medreps-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Profile -->
+        <section class="dash-section" id="sec-profile">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">My Profile</h2>
+              <p class="dash-subtitle">Keep your contact and emergency medical details up to date.</p>
+            </div>
+          </div>
+          <div class="panel" style="max-width:680px;">
+            <form id="pt-profile-form" class="form-grid">
+              <div class="form-group"><label class="form-label">Patient ID (MRN)</label><input id="pf-mrn" class="form-control" disabled></div>
+              <div class="form-group"><label class="form-label">Email Address</label><input id="pf-email" class="form-control" disabled></div>
+              <div class="form-group"><label class="form-label">Full Name</label><input id="pf-name" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Phone Number</label><input id="pf-phone" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Date of Birth</label><input type="date" id="pf-dob" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Gender</label><select id="pf-gender" class="form-control"><option>Female</option><option>Male</option><option>Other</option></select></div>
+              <div class="form-group"><label class="form-label">Blood Group</label><input id="pf-blood" class="form-control" placeholder="e.g., B+"></div>
+              <div class="form-group full"><label class="form-label">Address</label><input id="pf-address" class="form-control"></div>
+              <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:fit-content;">Save Profile Changes</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script src="js/patient.js"></script>
+</body>
+</html>

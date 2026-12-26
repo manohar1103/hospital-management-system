@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="doctors">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="page-banner-inner">
+          <div>
+            <h2 class="page-title" id="doctors-page-title">Our Specialists &amp; Doctors</h2>
+            <p class="page-subtitle" id="doctors-page-subtitle">Browse specialists by department with live availability, fees, and working hours.</p>
+          </div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <span>Doctors</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="spec-filter-pills">
+            <button type="button" class="pill active" data-spec="All">All Doctors</button>
+          </div>
+          <input type="search" id="doctor-search" class="form-control" style="max-width: 240px;" placeholder="Search doctor by name...">
+        </div>
+
+        <div class="doctors-list-grid" id="doctors-grid">
+          <p class="form-hint">Loading doctors...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { api, esc, formatTime12h } = window.Meridian;
+      await window.Meridian.ready;
+
+      const pillsBox = document.getElementById("spec-filter-pills");
+      const searchInput = document.getElementById("doctor-search");
+      const grid = document.getElementById("doctors-grid");
+      const titleEl = document.getElementById("doctors-page-title");
+
+      const params = new URLSearchParams(window.location.search);
+      let activeSpec = params.get("specialization") || "All";
+
+      async function loadPills() {
+        const specs = await api("/api/specializations");
+        pillsBox.innerHTML = `<button type="button" class="pill${activeSpec.toLowerCase() === 'all' ? ' active' : ''}" data-spec="All">All Doctors</button>` +
+          specs.map((s) => {
+            const match = s.name.toLowerCase() === activeSpec.toLowerCase() || s.slug.toLowerCase() === activeSpec.toLowerCase();
+            if (match) activeSpec = s.name;
+            return `<button type="button" class="pill${match ? ' active' : ''}" data-spec="${esc(s.name)}">${esc(s.name)}</button>`;
+          }).join("");
+
+        pillsBox.querySelectorAll(".pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeSpec = btn.dataset.spec;
+            const newUrl = activeSpec === "All" ? "/doctors" : `/doctors?specialization=${encodeURIComponent(activeSpec)}`;
+            window.history.replaceState({}, "", newUrl);
+            pillsBox.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.spec === activeSpec));
+            loadDoctors();
+          });
+        });
+      }
+
+      function renderSchedule(avail) {
+        if (!avail || !avail.length) return '<span class="form-hint">No schedule set yet.</span>';
+        return avail.map((a) => {
+          const shortDay = a.day_of_week.slice(0, 3);
+          if (!a.is_working) {
+            return `<div><strong>${shortDay}:</strong> <span class="day-off">Unavailable</span></div>`;
+          }
+          let timeText = `${formatTime12h(a.start_time)} – ${formatTime12h(a.end_time)}`;
+          if (a.sessions && a.sessions.length > 1) {
+            timeText = a.sessions.map((s) => `${formatTime12h(s.start)}–${formatTime12h(s.end)}`).join(", ");
+          }
+          return `<div><strong>${shortDay}:</strong> ${esc(timeText)}</div>`;
+        }).join("");
+      }
+
+      async function loadDoctors() {
+        const q = searchInput.value.trim();
+        titleEl.textContent = activeSpec === "All" ? "Our Specialists & Doctors" : `${activeSpec} Specialists`;
+        const qs = new URLSearchParams();
+        if (activeSpec !== "All") qs.set("specialization", activeSpec);
+        if (q) qs.set("q", q);
+        const docs = await api(`/api/doctors?${qs.toString()}`);
+
+        if (!docs.length) {
+          grid.innerHTML = `<div class="panel" style="text-align:center;"><p class="form-hint" style="margin:0;">No doctors found matching this specialization or search term. <button type="button" class="btn btn-outline btn-sm" id="reset-doc-filter" style="margin-left:8px;">Show All Doctors</button></p></div>`;
+          const rb = document.getElementById("reset-doc-filter");
+          if (rb) rb.addEventListener("click", () => { activeSpec = "All"; searchInput.value = ""; window.history.replaceState({}, "", "/doctors"); loadPills().then(loadDoctors); });
+          return;
+        }
+
+        grid.innerHTML = docs.map((d) => {
+          const presenceBadge = d.hospital_presence === "Present"
+            ? `<span class="badge badge-success">In Hospital: Present</span>`
+            : d.hospital_presence === "On Leave"
+              ? `<span class="badge badge-warning">On Leave</span>`
+              : `<span class="badge badge-pending">In Hospital: Absent</span>`;
+          const availBadge = d.is_available
+            ? `<span class="badge badge-info">Appointments Open</span>`
+            : `<span class="badge badge-danger">Bookings Paused</span>`;
+          return `
+            <article class="doctor-card-lg">
+              <div class="doctor-photo-wrap">
+                <img src="${esc(d.photo_url || '/assets/dr-kavita.svg')}" alt="${esc(d.full_name)}" class="doctor-photo">
+              </div>
+              <div class="doctor-info">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+                  <div>
+                    <h3 class="doctor-name" style="font-size:1.12rem;">${esc(d.full_name)}</h3>
+                    <div class="doctor-specialty">${esc(d.specialization_name || 'General Medicine')} &middot; <span style="color:var(--slate-500); font-weight:500;">${esc(d.qualification)}</span></div>
+                  </div>
+                  <div class="fee-chip">&#8377;${Number(d.consultation_fee).toFixed(0)} Consultation</div>
+                </div>
+                <div class="doctor-card-badges" style="margin-top:6px;">
+                  ${availBadge}
+                  ${presenceBadge}
+                  <span class="badge" style="background:var(--slate-100); color:var(--slate-700);">${d.experience_years} Years Experience</span>
+                </div>
+                <p style="margin:4px 0 8px; font-size:0.84rem; color:var(--slate-600);">${esc(d.description || '')}</p>
+                <div class="doctor-timings-mini">
+                  ${renderSchedule(d.availability)}
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                  <span style="font-size:0.79rem; color:var(--slate-500);">${esc(d.phone || '')} ${d.email ? '&middot; ' + esc(d.email) : ''}</span>
+                  <a href="/appointment?doctor_id=${d.id}" class="btn btn-primary btn-sm">Book Appointment &rarr;</a>
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      searchInput.addEventListener("input", () => loadDoctors());
+      await loadPills();
+      await loadDoctors();
+    })();
+  </script>
+</body>
+</html>

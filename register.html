@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="register">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="page-banner-inner">
+          <div>
+            <h2 class="page-title">Patient Registration</h2>
+            <p class="page-subtitle">Create your hospital profile for online appointments, medications, and lab reports.</p>
+          </div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <span>Register</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrap wide">
+          <div id="register-feedback"></div>
+          <div class="panel">
+            <h3 class="panel-title">New Patient Account</h3>
+            <form id="register-form" class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" class="form-control" placeholder="e.g., Kavya Rao" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-dob">Date of Birth</label>
+                <input type="date" id="reg-dob" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" class="form-control" placeholder="kavya@example.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-phone">Mobile Number</label>
+                <input type="tel" id="reg-phone" class="form-control" placeholder="+91 98XXX XXXXX" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-gender">Gender</label>
+                <select id="reg-gender" class="form-control">
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Other / Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-blood">Blood Group</label>
+                <select id="reg-blood" class="form-control">
+                  <option value="">Select</option>
+                  <option>O+</option><option>O-</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="reg-address">Address</label>
+                <input type="text" id="reg-address" class="form-control" placeholder="Residential address">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="reg-password">Create Password (min. 6 characters)</label>
+                <input type="password" id="reg-password" class="form-control" minlength="6" placeholder="Choose a strong password" required>
+              </div>
+              <div class="form-group full" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <button type="submit" class="btn btn-primary">Create Patient Profile</button>
+                <span style="font-size:0.83rem; color:var(--slate-600);">Already registered? <a href="/login"><strong>Sign In</strong></a></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const { api, esc } = window.Meridian;
+      const form = document.getElementById("register-form");
+      const feedback = document.getElementById("register-feedback");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await api("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              full_name: document.getElementById("reg-name").value.trim(),
+              dob: document.getElementById("reg-dob").value,
+              email: document.getElementById("reg-email").value.trim(),
+              phone: document.getElementById("reg-phone").value.trim(),
+              gender: document.getElementById("reg-gender").value,
+              blood_group: document.getElementById("reg-blood").value,
+              address: document.getElementById("reg-address").value.trim(),
+              password: document.getElementById("reg-password").value
+            })
+          });
+          feedback.innerHTML = `<div class="alert alert-success"><div><strong>${esc(res.message)}</strong> Redirecting to your Patient Dashboard...</div></div>`;
+          setTimeout(() => { window.location.href = "/patient"; }, 800);
+        } catch (err) {
+          feedback.innerHTML = `<div class="alert alert-danger">${esc(err.message)}</div>`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2f57"/>
+      <stop offset="60%" stop-color="#0b5ea8"/>
+      <stop offset="100%" stop-color="#0e7e8f"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a5dcf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a5dcf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#bg)"/>
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+    <line x1="0" y1="64" x2="600" y2="64"/><line x1="0" y1="128" x2="600" y2="128"/>
+    <line x1="0" y1="192" x2="600" y2="192"/><line x1="0" y1="256" x2="600" y2="256"/>
+    <line x1="100" y1="0" x2="100" y2="320"/><line x1="200" y1="0" x2="200" y2="320"/>
+    <line x1="300" y1="0" x2="300" y2="320"/><line x1="400" y1="0" x2="400" y2="320"/>
+    <line x1="500" y1="0" x2="500" y2="320"/>
+  </g>
+  <circle cx="300" cy="155" r="105" fill="rgba(255,255,255,0.07)"/>
+  <circle cx="300" cy="155" r="76" fill="rgba(255,255,255,0.09)"/>
+  <path d="M300 220 C300 220 220 172 220 120 C220 96 239 78 263 78 C278 78 292 86 300 99 C308 86 322 78 337 78 C361 78 380 96 380 120 C380 172 300 220 300 220 Z" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M60 158 L195 158 L220 158 L238 118 L262 198 L290 100 L314 190 L332 146 L348 158 L540 158" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0" y="264" width="600" height="56" fill="url(#glow)"/>
+</svg>

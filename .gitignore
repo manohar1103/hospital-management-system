@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local SQLite database (auto-created & seeded on first startup)
+data/*.db
+data/*.sqlite*
+
+# Uploaded runtime documents & media (re-created on startup)
+uploads/lab_reports/*.pdf
+uploads/prescriptions/*.pdf
+uploads/medical_reports/*.pdf
+uploads/doctors/*
+uploads/specializations/*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/

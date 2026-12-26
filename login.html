@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="page-banner-inner">
+          <div>
+            <h2 class="page-title">Patient &amp; Admin Login</h2>
+            <p class="page-subtitle">Role-based secure login backed by hashed database authentication.</p>
+          </div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <span>Login</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrap">
+          <div id="login-feedback"></div>
+          <div class="panel">
+            <h3 class="panel-title">Sign In to Your Account</h3>
+            <form id="login-form" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="login-email">Email Address or Patient ID (MRN)</label>
+                <input type="text" id="login-email" class="form-control" placeholder="e.g., ananya@example.com or MRN-20401" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="login-password">Password</label>
+                <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+              <div style="text-align:center; font-size:0.83rem; color:var(--slate-600);">
+                New patient? <a href="/register"><strong>Create an account</strong></a>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel" style="margin-top:16px; background:var(--slate-50); padding:14px 16px;">
+            <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px;">Seeded Demo Accounts</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.8rem;">
+              <div>
+                <strong>Admin</strong><br>
+                <code>admin@meridianhospital.org</code><br>
+                <code>Admin@123</code>
+                <br><button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" id="fill-admin">Use Admin</button>
+              </div>
+              <div>
+                <strong>Patient</strong><br>
+                <code>ananya@example.com</code><br>
+                <code>Patient@123</code>
+                <br><button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" id="fill-patient">Use Patient</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { api, esc } = window.Meridian;
+      await window.Meridian.ready;
+
+      const form = document.getElementById("login-form");
+      const feedback = document.getElementById("login-feedback");
+      const nextUrl = new URLSearchParams(window.location.search).get("next");
+
+      document.getElementById("fill-admin").addEventListener("click", () => {
+        document.getElementById("login-email").value = "admin@meridianhospital.org";
+        document.getElementById("login-password").value = "Admin@123";
+      });
+      document.getElementById("fill-patient").addEventListener("click", () => {
+        document.getElementById("login-email").value = "ananya@example.com";
+        document.getElementById("login-password").value = "Patient@123";
+      });
+
+      if (window.Meridian.user) {
+        const u = window.Meridian.user;
+        feedback.innerHTML = `<div class="alert alert-info"><div>Already signed in as <strong>${esc(u.full_name)}</strong> (${esc(u.role)}). <a href="${u.role === 'admin' ? '/admin' : '/patient'}"><strong>Go to Dashboard &rarr;</strong></a> &nbsp;|&nbsp; <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Sign Out</button></div></div>`;
+        document.getElementById("logout-btn").addEventListener("click", async () => {
+          await api("/api/auth/logout", { method: "POST" });
+          location.reload();
+        });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await api("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: document.getElementById("login-email").value.trim(),
+              password: document.getElementById("login-password").value
+            })
+          });
+          if (nextUrl && nextUrl.startsWith("/")) {
+            window.location.href = nextUrl;
+          } else {
+            window.location.href = res.user.role === "admin" ? "/admin" : "/patient";
+          }
+        } catch (err) {
+          feedback.innerHTML = `<div class="alert alert-danger">${esc(err.message)}</div>`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

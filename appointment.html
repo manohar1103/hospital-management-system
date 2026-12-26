@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="appointment">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="page-banner-inner">
+          <div>
+            <h2 class="page-title">Book an Appointment</h2>
+            <p class="page-subtitle">Real-time appointment slots synced with each doctor's working hours, breaks, and leave dates.</p>
+          </div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <span>Appointment</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="apt-auth-notice"></div>
+        <div id="apt-feedback"></div>
+
+        <div class="split-layout">
+          <div class="panel">
+            <h3 class="panel-title">Select Doctor, Date &amp; Available Slot</h3>
+            <form id="appointment-form" class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="apt-spec">Specialization</label>
+                <select id="apt-spec" class="form-control">
+                  <option value="">All Specializations</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apt-doctor">Doctor</label>
+                <select id="apt-doctor" class="form-control" required></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apt-date">Preferred Date</label>
+                <input type="date" id="apt-date" class="form-control" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apt-type">Visit Type</label>
+                <select id="apt-type" class="form-control">
+                  <option>New Consultation</option>
+                  <option>Follow-up Visit</option>
+                  <option>Report Review</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label">Available Time Slots <span class="form-hint" id="slot-meta"></span></label>
+                <div id="slots-container" class="slots-grid">
+                  <span class="form-hint">Select a doctor and date to load open slots.</span>
+                </div>
+                <input type="hidden" id="apt-time" required>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="apt-notes">Symptoms or Notes (Optional)</label>
+                <textarea id="apt-notes" class="form-control" placeholder="Briefly describe your reason for visit..."></textarea>
+              </div>
+
+              <div class="form-group full" style="flex-direction: row; gap: 10px; align-items: center;">
+                <button type="submit" class="btn btn-primary" id="apt-submit-btn">Confirm Appointment Booking</button>
+                <a href="/patient" class="btn btn-outline">My Appointments</a>
+              </div>
+            </form>
+          </div>
+
+          <aside class="panel" style="background: var(--slate-50);">
+            <h3 class="panel-title">Selected Doctor Details</h3>
+            <div id="selected-doctor-info" class="form-hint">Choose a doctor to view fee, presence, and schedule.</div>
+            <div class="alert alert-info" style="margin-top:14px; margin-bottom:0;">
+              <div>For urgent chest pain, trauma, or stroke symptoms, call <strong>+91 (080) 4120-9111</strong> immediately.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      const { api, esc, toast, formatTime12h } = window.Meridian;
+      await window.Meridian.ready;
+
+      const authNotice = document.getElementById("apt-auth-notice");
+      const feedback = document.getElementById("apt-feedback");
+      const specSel = document.getElementById("apt-spec");
+      const docSel = document.getElementById("apt-doctor");
+      const dateInput = document.getElementById("apt-date");
+      const slotsBox = document.getElementById("slots-container");
+      const slotMeta = document.getElementById("slot-meta");
+      const timeHidden = document.getElementById("apt-time");
+      const docInfoBox = document.getElementById("selected-doctor-info");
+
+      if (!window.Meridian.user) {
+        authNotice.innerHTML = `<div class="alert alert-warning"><div>Please <a href="/login?next=/appointment"><strong>sign in</strong></a> or <a href="/register"><strong>register</strong></a> before confirming an appointment so it links securely to your patient account.</div></div>`;
+      }
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      dateInput.min = today.toISOString().split("T")[0];
+      dateInput.value = tomorrow.toISOString().split("T")[0];
+
+      const [specs, allDoctors] = await Promise.all([api("/api/specializations"), api("/api/doctors")]);
+      specSel.innerHTML = `<option value="">All Specializations</option>` + specs.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      const initialDocId = params.get("doctor_id");
+
+      function populateDoctors() {
+        const sid = specSel.value;
+        const filtered = sid ? allDoctors.filter((d) => String(d.specialization_id) === sid) : allDoctors;
+        docSel.innerHTML = filtered.map((d) => `<option value="${d.id}">${esc(d.full_name)} — ${esc(d.specialization_name || 'General')} (₹${Number(d.consultation_fee).toFixed(0)})</option>`).join("");
+        if (initialDocId && filtered.some((d) => String(d.id) === initialDocId)) {
+          docSel.value = initialDocId;
+        }
+        updateDocSidebar();
+        loadSlots();
+      }
+
+      function updateDocSidebar() {
+        const doc = allDoctors.find((d) => String(d.id) === docSel.value);
+        if (!doc) { docInfoBox.innerHTML = "No doctor selected."; return; }
+        const schedRows = (doc.availability || []).map((a) => {
+          const text = a.is_working ? `${formatTime12h(a.start_time)} – ${formatTime12h(a.end_time)}` : '<span style="color:var(--red-600);">Unavailable</span>';
+          return `<tr><td><strong>${a.day_of_week}</strong></td><td>${text}</td></tr>`;
+        }).join("");
+        docInfoBox.innerHTML = `
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <img src="${esc(doc.photo_url || '/assets/dr-kavita.svg')}" class="thumb-sm" style="width:54px; height:54px;" alt="">
+            <div>
+              <div style="font-weight:700; color:var(--blue-900);">${esc(doc.full_name)}</div>
+              <div style="font-size:0.8rem; color:var(--blue-600); font-weight:600;">${esc(doc.specialization_name || '')}</div>
+              <div style="font-size:0.78rem; color:var(--slate-500);">Fee: ₹${Number(doc.consultation_fee).toFixed(0)} &middot; ${esc(doc.hospital_presence)}</div>
+            </div>
+          </div>
+          <table class="data-table" style="font-size:0.79rem;"><tbody>${schedRows}</tbody></table>`;
+      }
+
+      async function loadSlots() {
+        timeHidden.value = "";
+        if (!docSel.value || !dateInput.value) return;
+        slotsBox.innerHTML = '<span class="form-hint">Checking real-time availability...</span>';
+        const data = await api(`/api/doctors/${docSel.value}/slots?date=${encodeURIComponent(dateInput.value)}`);
+        slotMeta.textContent = data.day ? `(${data.day} · ${data.slot_duration_min || 30} min slots${data.break_start && data.break_end ? ' · Break ' + formatTime12h(data.break_start) + '–' + formatTime12h(data.break_end) : ''})` : "";
+        if (!data.slots || !data.slots.length) {
+          slotsBox.innerHTML = `<div class="alert alert-warning" style="margin:0; width:100%;">${esc(data.reason || "No slots available for this date.")}</div>`;
+          return;
+        }
+        slotsBox.innerHTML = data.slots.map((s) =>
+          `<button type="button" class="slot-btn" data-time="${esc(s.time)}" ${s.booked ? "disabled title='Already booked'" : ""}>${esc(s.label)}</button>`
+        ).join("");
+        slotsBox.querySelectorAll(".slot-btn:not(:disabled)").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            slotsBox.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            timeHidden.value = btn.dataset.time;
+          });
+        });
+      }
+
+      specSel.addEventListener("change", populateDoctors);
+      docSel.addEventListener("change", () => { updateDocSidebar(); loadSlots(); });
+      dateInput.addEventListener("change", loadSlots);
+
+      document.getElementById("appointment-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!window.Meridian.user) {
+          toast("Please log in first to book an appointment.", true);
+          window.location.href = `/login?next=/appointment`;
+          return;
+        }
+        if (!timeHidden.value) {
+          toast("Please select an available time slot.", true);
+          return;
+        }
+        try {
+          const res = await api("/api/appointments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              doctor_id: Number(docSel.value),
+              appointment_date: dateInput.value,
+              appointment_time: timeHidden.value,
+              visit_type: document.getElementById("apt-type").value,
+              notes: document.getElementById("apt-notes").value.trim()
+            })
+          });
+          feedback.innerHTML = `<div class="alert alert-success"><div><strong>${esc(res.message)}</strong><br>Booked with <strong>${esc(res.appointment.doctor_name)}</strong> on ${esc(res.appointment.appointment_date)} at ${esc(res.appointment.time_label)}. <a href="/patient#appointments"><strong>View in Patient Dashboard &rarr;</strong></a></div></div>`;
+          document.getElementById("apt-notes").value = "";
+          loadSlots();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+          feedback.innerHTML = `<div class="alert alert-danger">${esc(err.message)}</div>`;
+        }
+      });
+
+      populateDoctors();
+    })();
+  </script>
+</body>
+</html>

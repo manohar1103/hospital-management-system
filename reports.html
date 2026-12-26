@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reports — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="reports">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="page-banner-inner">
+          <div>
+            <h2 class="page-title">My Lab Checkups &amp; Medical Reports</h2>
+            <p class="page-subtitle">Protected medical records accessible only to the logged-in patient.</p>
+          </div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span> <span>My Reports</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="panel" style="max-width:600px; margin:0 auto; text-align:center;" id="reports-gate">
+          <h3 class="panel-title">Checking your session...</h3>
+          <p class="form-hint">For your privacy, lab reports and medical documents require authentication.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      await window.Meridian.ready;
+      const u = window.Meridian.user;
+      if (u && u.role === "patient") {
+        window.location.replace("/patient#lab-checkups");
+        return;
+      }
+      if (u && u.role === "admin") {
+        window.location.replace("/admin#lab-reports");
+        return;
+      }
+      document.getElementById("reports-gate").innerHTML = `
+        <h3 class="panel-title">Sign In to View Your Private Reports</h3>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin:0 0 16px;">
+          Laboratory checkups, PDF reports, prescriptions, and medical summaries are strictly private to each patient account.
+        </p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <a href="/login?next=/patient%23lab-checkups" class="btn btn-primary">Patient Login</a>
+          <a href="/register" class="btn btn-outline">New Patient Registration</a>
+        </div>`;
+    })();
+  </script>
+</body>
+</html>

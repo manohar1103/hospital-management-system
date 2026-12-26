@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#094a59"/>
+      <stop offset="55%" stop-color="#0e7e8f"/>
+      <stop offset="100%" stop-color="#1474c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#pbg)"/>
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+    <circle cx="300" cy="160" r="95" fill="none"/>
+    <circle cx="300" cy="160" r="145" fill="none"/>
+    <circle cx="300" cy="160" r="200" fill="none"/>
+  </g>
+  <!-- Rehabilitation motion arcs -->
+  <path d="M170 215 Q300 45 430 215" fill="none" stroke="rgba(165,220,248,0.45)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- Stylized person in stretch/rehab motion -->
+  <circle cx="300" cy="96" r="21" fill="#ffffff"/>
+  <path d="M242 156 Q275 128 300 132 Q335 126 364 110" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+  <path d="M300 134 L300 192" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M300 190 L262 238 M300 190 L338 232" fill="none" stroke="#7dd3fc" stroke-width="13" stroke-linecap="round"/>
+  <!-- Subtle spine alignment ticks -->
+  <g stroke="#0e7e8f" stroke-width="2" opacity="0.6">
+    <line x1="296" y1="146" x2="304" y2="146"/>
+    <line x1="296" y1="158" x2="304" y2="158"/>
+    <line x1="296" y1="170" x2="304" y2="170"/>
+  </g>
+  <rect x="210" y="252" width="180" height="8" rx="4" fill="rgba(255,255,255,0.28)"/>
+</svg>

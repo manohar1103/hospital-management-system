@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="dbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbe7f2"/>
+      <stop offset="100%" stop-color="#bccede"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#dbg)"/>
+  <circle cx="200" cy="148" r="64" fill="#0e7e8f"/>
+  <text x="200" y="168" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">KR</text>
+  <path d="M84 398 C84 294 134 252 200 252 C266 252 316 294 316 398 Z" fill="#ffffff"/>
+  <path d="M168 258 L200 326 L232 258" fill="#0b3a66"/>
+  <path d="M150 264 Q142 320 176 346" fill="none" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 264 Q258 318 228 340" fill="none" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="226" cy="346" r="11" fill="#0e7e8f" stroke="#ffffff" stroke-width="3"/>
+</svg>

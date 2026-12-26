@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Meridian Multispeciality Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <div id="admin-auth-gate" style="display:none; padding:48px 20px;">
+      <div class="panel" style="max-width:500px; margin:0 auto; text-align:center;">
+        <h2 class="panel-title">Administrator Access Required</h2>
+        <p style="font-size:0.9rem; color:var(--slate-600); margin-bottom:16px;">Sign in with an administrator account (<code>admin@meridianhospital.org</code> / <code>Admin@123</code>) to manage hospital records.</p>
+        <a href="/login?next=/admin" class="btn btn-primary">Go to Login</a>
+      </div>
+    </div>
+
+    <div class="dash-shell" id="admin-shell" style="display:none;">
+      <aside class="dash-sidebar" aria-label="Admin Navigation">
+        <div class="dash-sidebar-head">
+          <div class="dash-role-tag">Administrator Portal</div>
+          <div class="dash-user-name" id="adm-user-name">Admin</div>
+          <div class="dash-user-sub" id="adm-db-badge">Database</div>
+        </div>
+        <ul class="dash-nav" id="admin-nav">
+          <li><button type="button" class="active" data-section="overview">Dashboard Overview</button></li>
+          <li><button type="button" data-section="doctors">Manage Doctors</button></li>
+          <li><button type="button" data-section="availability">Doctor Availability &amp; Timings</button></li>
+          <li><button type="button" data-section="patients">Manage Patients</button></li>
+          <li><button type="button" data-section="appointments">Manage Appointments</button></li>
+          <li><button type="button" data-section="lab-reports">Manage Lab Reports</button></li>
+          <li><button type="button" data-section="medications">Manage Medications</button></li>
+          <li><button type="button" data-section="specializations">Manage Specializations</button></li>
+          <li><button type="button" data-section="hospital-info">Manage Hospital Info</button></li>
+          <li><button type="button" id="adm-logout-btn">Logout</button></li>
+        </ul>
+      </aside>
+
+      <div class="dash-main">
+        <!-- 1. Overview -->
+        <section class="dash-section active" id="sec-overview">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Dashboard Overview</h2>
+              <p class="dash-subtitle">Live hospital operations, staffing presence, and appointment metrics.</p>
+            </div>
+            <span class="badge badge-info" id="ov-backend-pill">Connecting...</span>
+          </div>
+          <div class="stats-grid-compact" id="ov-stats"></div>
+          <div class="chart-row">
+            <div class="panel">
+              <h3 class="panel-title">Appointments by Specialization</h3>
+              <div class="bar-chart" id="chart-by-spec"></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title">Appointment Status Breakdown</h3>
+              <div class="bar-chart" id="chart-by-status"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title">Recent Appointments</h3>
+            <div class="table-wrap" style="border:none;">
+              <table class="data-table">
+                <thead><tr><th>Reg ID</th><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date &amp; Time</th><th>Status</th></tr></thead>
+                <tbody id="ov-recent-appts"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Manage Doctors -->
+        <section class="dash-section" id="sec-doctors">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Doctors</h2>
+              <p class="dash-subtitle">Add, update, upload photos, and assign doctors to specializations.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-doctor">+ Add Doctor</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Photo</th><th>ID / Name</th><th>Specialization</th><th>Qualification &amp; Exp</th><th>Fee</th><th>Availability</th><th>Presence</th><th>Actions</th></tr></thead>
+              <tbody id="adm-doctors-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Doctor Availability and Timings -->
+        <section class="dash-section" id="sec-availability">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Doctor Availability &amp; Timings</h2>
+              <p class="dash-subtitle">Manage working days, sessions, break times, slot durations, leaves, and live presence separately.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Doctor ID</th><th>Doctor Name</th><th>Specialization</th><th>Working Days</th><th>Start / End</th><th>Break</th><th>Appointments</th><th>Hospital Presence</th><th>Action</th></tr></thead>
+              <tbody id="adm-avail-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. Manage Patients -->
+        <section class="dash-section" id="sec-patients">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Patients</h2>
+              <p class="dash-subtitle">Search registered patients and inspect their full clinical record.</p>
+            </div>
+            <input type="search" id="adm-patient-search" class="form-control" style="max-width:260px;" placeholder="Search name, MRN, email...">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>MRN</th><th>Patient Name</th><th>Email</th><th>Phone</th><th>Gender / Blood</th><th>Action</th></tr></thead>
+              <tbody id="adm-patients-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Manage Appointments -->
+        <section class="dash-section" id="sec-appointments">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Appointments</h2>
+              <p class="dash-subtitle">Search, filter, confirm, complete, or cancel patient appointments.</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="apt-f-q" class="form-control" style="max-width:200px;" placeholder="Reg ID or Patient...">
+            <select id="apt-f-doc" class="form-control" style="max-width:190px;"><option value="">All Doctors</option></select>
+            <select id="apt-f-spec" class="form-control" style="max-width:170px;"><option value="">All Specializations</option></select>
+            <input type="date" id="apt-f-date" class="form-control" style="max-width:160px;">
+            <select id="apt-f-status" class="form-control" style="max-width:140px;">
+              <option value="all">All Status</option>
+              <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="apt-f-reset">Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Reg ID</th><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date &amp; Time</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adm-appts-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Manage Lab Reports -->
+        <section class="dash-section" id="sec-lab-reports">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Lab Reports</h2>
+              <p class="dash-subtitle">Upload PDF laboratory checkups linked directly to patient accounts.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-lab">+ Upload Lab Report</button>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="lab-f-q" class="form-control" style="max-width:220px;" placeholder="Search patient, report ID...">
+            <select id="lab-f-cat" class="form-control" style="max-width:210px;">
+              <option value="all">All Categories</option>
+              <option>Complete Blood Count</option><option>Blood Sugar</option><option>Lipid Profile</option>
+              <option>Thyroid Function Test</option><option>Liver Function Test</option><option>Kidney Function Test</option>
+              <option>Urine Test</option><option>Vitamin D Test</option>
+            </select>
+            <input type="date" id="lab-f-date" class="form-control" style="max-width:160px;">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Report ID</th><th>Patient</th><th>Test &amp; Category</th><th>Dates</th><th>Doctor / Lab</th><th>Status</th><th>PDF</th><th>Actions</th></tr></thead>
+              <tbody id="adm-labs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Manage Medications -->
+        <section class="dash-section" id="sec-medications">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Medications</h2>
+              <p class="dash-subtitle">Prescribe medications, attach prescription PDFs, and track medication history.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-med">+ Add Medication</button>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="med-f-q" class="form-control" style="max-width:240px;" placeholder="Search patient or medication...">
+            <select id="med-f-st" class="form-control" style="max-width:170px;">
+              <option value="all">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table class="data-table">
+              <thead><tr><th>Patient</th><th>Medication</th><th>Dosage &amp; Freq</th><th>Duration</th><th>Doctor</th><th>Status</th><th>Rx PDF</th><th>Actions</th></tr></thead>
+              <tbody id="adm-meds-tbody"></tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title">Recent Medication History</h3>
+            <div class="table-wrap" style="border:none;">
+              <table class="data-table">
+                <thead><tr><th>Patient</th><th>Action</th><th>Details</th><th>By</th><th>Timestamp</th></tr></thead>
+                <tbody id="adm-medhist-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Manage Specializations -->
+        <section class="dash-section" id="sec-specializations">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Specializations</h2>
+              <p class="dash-subtitle">Changes immediately reflect on the homepage and Doctors page filter.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-spec">+ Add Specialization</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Image</th><th>Name</th><th>Description</th><th>Doctors</th><th>Actions</th></tr></thead>
+              <tbody id="adm-specs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 9. Manage Hospital Information -->
+        <section class="dash-section" id="sec-hospital-info">
+          <div class="dash-header">
+            <div>
+              <h2 class="dash-title">Manage Hospital Information</h2>
+              <p class="dash-subtitle">Update the header, emergency contacts, address, and OPD hours globally.</p>
+            </div>
+          </div>
+          <div class="panel" style="max-width:740px;">
+            <form id="adm-info-form" class="form-grid">
+              <div class="form-group full"><label class="form-label">Hospital Name</label><input id="hi-name" class="form-control" required></div>
+              <div class="form-group full"><label class="form-label">Tagline</label><input id="hi-tagline" class="form-control"></div>
+              <div class="form-group full"><label class="form-label">Address</label><input id="hi-address" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Reception Phone</label><input id="hi-phone" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Emergency Phone (24/7)</label><input id="hi-emerg" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Contact Email</label><input id="hi-email" type="email" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Weekday OPD Hours</label><input id="hi-opd" class="form-control"></div>
+              <div class="form-group full"><label class="form-label">Sunday OPD Hours</label><input id="hi-sun" class="form-control"></div>
+              <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:fit-content;">Save Hospital Information</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="adm-modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="adm-modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="adm-modal-title">Modal</h3>
+        <button type="button" class="modal-close" id="adm-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="adm-modal-body"></div>
+      <div class="modal-foot" id="adm-modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-slot"></div>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

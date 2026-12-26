@@ -1,0 +1,1843 @@
+/* ==========================================================================
+   Meridian Multispeciality Hospital — Shared Design System & Layout Styles
+   ========================================================================== */
+
+:root {
+  /* Brand & Medical Palette */
+  --blue-950: #06213d;
+  --blue-900: #0b2545;
+  --blue-800: #073c6e;
+  --blue-700: #084a85;
+  --blue-600: #0b5ea8; /* Primary Medical Blue */
+  --blue-500: #1474c4;
+  --blue-100: #dbeafe;
+  --blue-50: #eef5fc;
+
+  --teal-600: #0e7e8f;
+  --teal-50: #e8f6f8;
+
+  /* Neutrals */
+  --white: #ffffff;
+  --slate-50: #f6f9fc;
+  --slate-100: #edf2f7;
+  --slate-200: #dce5ef;
+  --slate-300: #c3d1e0;
+  --slate-500: #5c7085;
+  --slate-600: #43566b;
+  --slate-700: #2b3f54;
+  --slate-900: #0f2438;
+
+  /* Status */
+  --green-700: #166534;
+  --green-50: #ecfdf3;
+  --amber-700: #9a5b08;
+  --amber-50: #fff7e6;
+  --red-600: #c02e2e;
+  --red-50: #fef2f2;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout */
+  --container-max: 1180px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-xs: 0 1px 2px rgba(11, 37, 69, 0.05);
+  --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.07);
+  --shadow-md: 0 6px 18px rgba(11, 37, 69, 0.09);
+  --transition: 0.16s ease;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--slate-700);
+  background: var(--white);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--blue-600);
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   1. Top Hospital Header (Compact, Clean, Horizontally Aligned)
+   ========================================================================== */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+.hospital-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.hospital-logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hospital-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--blue-900);
+}
+
+.hospital-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  font-size: 0.84rem;
+  color: var(--slate-500);
+  line-height: 1.3;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--blue-600);
+  flex-shrink: 0;
+}
+
+.meta-item strong {
+  color: var(--slate-700);
+  font-weight: 600;
+}
+
+.header-emergency {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+  border-left: 1px solid var(--slate-200);
+  flex-shrink: 0;
+}
+
+.emergency-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red-600);
+  box-shadow: 0 0 0 3px rgba(192, 46, 46, 0.16);
+  flex-shrink: 0;
+}
+
+.emergency-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.emergency-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--red-600);
+}
+
+.emergency-phone {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--blue-900);
+  white-space: nowrap;
+}
+
+.emergency-phone:hover {
+  color: var(--blue-600);
+}
+
+/* ==========================================================================
+   2. Horizontal Navigation Bar (Single Line, Medical Blue, Compact)
+   ========================================================================== */
+.main-nav {
+  background: var(--blue-600);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(6, 33, 61, 0.14);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+}
+
+.nav-mobile-bar {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.nav-current-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-current-label svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  width: 36px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--transition);
+}
+
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+/* Subtle vertical pipe divider between links: HOME | DOCTORS | ... */
+.nav-item + .nav-item::before {
+  content: "";
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.nav-link svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.92;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background: var(--blue-700);
+  color: var(--white);
+}
+
+.nav-link.active {
+  background: var(--blue-800);
+  color: var(--white);
+  border-bottom-color: #7dd3fc;
+}
+
+.nav-link:focus-visible,
+.nav-toggle:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: -2px;
+}
+
+/* ==========================================================================
+   3. Buttons & Reusable UI Controls
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--blue-600);
+  color: var(--white);
+  border-color: var(--blue-600);
+}
+
+.btn-primary:hover {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: var(--white);
+}
+
+.btn-white {
+  background: var(--white);
+  color: var(--blue-800);
+  border-color: var(--white);
+}
+
+.btn-white:hover {
+  background: var(--blue-50);
+  color: var(--blue-900);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--blue-600);
+  border-color: var(--slate-300);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue-600);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   4. Homepage Hero Banner (Compact, Crisp, Left-aligned Copy)
+   ========================================================================== */
+.hero-banner {
+  position: relative;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(6, 33, 61, 0.88) 0%, rgba(8, 52, 92, 0.72) 45%, rgba(8, 52, 92, 0.24) 78%, rgba(8, 52, 92, 0.12) 100%),
+    url("../assets/hero-banner.jpg") center right / cover no-repeat,
+    linear-gradient(135deg, #0b3a66, #1563a0);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  padding: 40px 0;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a5dcf8;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.hero-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 490px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   5. Page Sections & Section Headers
+   ========================================================================== */
+.section {
+  padding: 36px 0;
+}
+
+.section-alt {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--blue-900);
+  letter-spacing: -0.015em;
+}
+
+.section-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  color: var(--slate-500);
+}
+
+.section-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-link:hover {
+  color: var(--blue-800);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. Hospital Specializations (Two Cards Side by Side)
+   ========================================================================== */
+.specializations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.spec-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-left: 4px solid var(--blue-600);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.spec-card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--slate-300);
+  border-left-color: var(--blue-700);
+}
+
+.spec-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+  color: var(--blue-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.spec-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.spec-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.spec-title {
+  margin: 0 0 5px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.spec-desc {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  color: var(--slate-600);
+  line-height: 1.48;
+}
+
+.spec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spec-tag {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--blue-800);
+  background: var(--blue-50);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   7. Featured Doctors (Horizontal Row of 4 Compact Cards)
+   ========================================================================== */
+.doctors-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.doctor-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.doctor-card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--slate-300);
+  transform: translateY(-2px);
+}
+
+.doctor-photo-wrap {
+  width: 100%;
+  height: 196px;
+  background: var(--slate-100);
+  overflow: hidden;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.doctor-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.doctor-info {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.doctor-name {
+  margin: 0 0 2px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.doctor-specialty {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  margin-bottom: 4px;
+}
+
+.doctor-meta {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+  margin-bottom: 12px;
+}
+
+.doctor-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--slate-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.doctor-avail {
+  font-size: 0.73rem;
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8. Hospital Services (Compact Horizontal Cards)
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.service-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.service-card:hover {
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.service-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-50);
+  color: var(--teal-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.service-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.service-title {
+  margin: 0 0 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.service-desc {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--slate-500);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   9. Compact Contact Information Strip & Footer (Horizontal)
+   ========================================================================== */
+.site-footer {
+  background: var(--blue-950);
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: auto;
+}
+
+.contact-strip {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 24px;
+  padding: 28px 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-col-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8ccbf5;
+}
+
+.footer-text {
+  margin: 0 0 6px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.83rem;
+}
+
+.footer-link:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.footer-bottom-links a:hover {
+  color: var(--white);
+}
+
+/* ==========================================================================
+   10. Subpage Banner & Common Components (Forms, Tables, Badges, Filters)
+   ========================================================================== */
+.page-banner {
+  background: linear-gradient(90deg, var(--blue-900), var(--blue-700));
+  color: var(--white);
+  padding: 24px 0;
+}
+
+.page-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.breadcrumb {
+  font-size: 0.79rem;
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumb a {
+  color: #a5dcf8;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Cards & Panels */
+.panel {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.panel-title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blue-900);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  border: 1px solid var(--slate-300);
+  background: var(--white);
+  color: var(--slate-600);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pill:hover {
+  border-color: var(--blue-500);
+  color: var(--blue-600);
+}
+
+.pill.active {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: var(--white);
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--slate-900);
+  font-size: 0.88rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(11, 94, 168, 0.14);
+}
+
+textarea.form-control {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.form-hint {
+  font-size: 0.76rem;
+  color: var(--slate-500);
+}
+
+/* Alerts */
+.alert {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  border: 1px solid transparent;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.alert-success {
+  background: var(--green-50);
+  border-color: #b9e6c9;
+  color: var(--green-700);
+}
+
+.alert-info {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+  color: var(--blue-800);
+}
+
+.alert-warning {
+  background: var(--amber-50);
+  border-color: #f4d699;
+  color: var(--amber-700);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+table.data-table th {
+  text-align: left;
+  background: var(--slate-50);
+  color: var(--blue-900);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--slate-200);
+  white-space: nowrap;
+}
+
+table.data-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--slate-100);
+  color: var(--slate-700);
+  vertical-align: middle;
+}
+
+table.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table tbody tr:hover {
+  background: #f9fcff;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+.badge-pending {
+  background: var(--amber-50);
+  color: var(--amber-700);
+}
+
+.badge-info {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.badge-cancelled {
+  background: var(--red-50);
+  color: var(--red-600);
+}
+
+/* Two-column utility for Appointment / Admin */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Auth container */
+.auth-wrap {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.auth-wrap.wide {
+  max-width: 620px;
+}
+
+/* Stat Row for Admin */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--blue-600);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--slate-500);
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--blue-900);
+  margin-top: 3px;
+  line-height: 1.2;
+}
+
+.stat-note {
+  font-size: 0.75rem;
+  color: var(--slate-500);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   11. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .doctors-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nav-link {
+    padding: 12px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .header-emergency {
+    display: none;
+  }
+
+  .hospital-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .hospital-name {
+    font-size: 1.22rem;
+  }
+
+  /* Hamburger Mobile Navigation */
+  .nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-mobile-bar {
+    display: flex;
+  }
+
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 6px;
+  }
+
+  .nav-list.open {
+    display: flex;
+  }
+
+  .nav-item + .nav-item::before {
+    display: none;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.82rem;
+  }
+
+  .nav-link.active {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid #7dd3fc;
+  }
+
+  .specializations-grid,
+  .split-layout,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .header-inner {
+    padding: 12px 0;
+  }
+
+  .hospital-brand {
+    gap: 12px;
+  }
+
+  .hospital-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hospital-name {
+    font-size: 1.08rem;
+  }
+
+  .hospital-meta {
+    font-size: 0.77rem;
+    gap: 3px 12px;
+  }
+
+  .hero-banner {
+    min-height: 290px;
+    background:
+      linear-gradient(180deg, rgba(6, 33, 61, 0.88) 0%, rgba(8, 52, 92, 0.78) 65%, rgba(8, 52, 92, 0.72) 100%),
+      url("../assets/hero-banner.jpg") center right / cover no-repeat,
+      linear-gradient(135deg, #0b3a66, #1563a0);
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  .doctors-row,
+  .services-grid,
+  .stats-row,
+  .contact-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   12. Specializations Image Cards (Homepage "Our Medical Specializations")
+   ========================================================================== */
+.spec-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.spec-img-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+  cursor: pointer;
+}
+
+.spec-img-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-500);
+  transform: translateY(-2px);
+}
+
+.spec-img-wrap {
+  width: 100%;
+  height: 155px;
+  overflow: hidden;
+  background: var(--blue-900);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.spec-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spec-img-body {
+  padding: 15px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.spec-img-title {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.spec-img-desc {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--slate-600);
+  line-height: 1.48;
+  flex: 1;
+}
+
+.spec-img-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--slate-100);
+}
+
+.spec-doc-count {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   13. Doctor Schedule Chips & Detailed Cards
+   ========================================================================== */
+.doctor-card-lg {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.doctor-card-lg:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--slate-300);
+}
+
+.doctor-card-lg .doctor-photo-wrap {
+  height: 100%;
+  min-height: 210px;
+  border-bottom: none;
+  border-right: 1px solid var(--slate-200);
+}
+
+.doctor-card-lg .doctor-info {
+  padding: 16px 20px;
+}
+
+.doctor-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.doctor-timings-mini {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 12px;
+  font-size: 0.76rem;
+  color: var(--slate-600);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin: 8px 0 12px;
+}
+
+.doctor-timings-mini .day-off {
+  color: var(--red-600);
+}
+
+.doctors-list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fee-chip {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+/* ==========================================================================
+   14. Slot Picker Grid (Appointment Booking)
+   ========================================================================== */
+.slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.slot-btn {
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--blue-900);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.slot-btn:hover:not(:disabled) {
+  border-color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.slot-btn.selected {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: var(--white);
+}
+
+.slot-btn:disabled {
+  background: var(--slate-100);
+  color: var(--slate-500);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   15. Dashboard Shell (Sidebar + Main Workspace for Admin & Patient)
+   ========================================================================== */
+.dash-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100vh - 134px);
+  background: var(--slate-50);
+}
+
+.dash-sidebar {
+  background: var(--blue-900);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-sidebar-head {
+  padding: 0 18px 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dash-role-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+}
+
+.dash-user-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-top: 2px;
+}
+
+.dash-user-sub {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dash-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-nav button,
+.dash-nav a {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 10px 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.dash-nav button:hover,
+.dash-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.dash-nav button.active {
+  background: rgba(11, 94, 168, 0.75);
+  color: var(--white);
+  border-left-color: #7dd3fc;
+  font-weight: 600;
+}
+
+.dash-nav svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.dash-main {
+  padding: 24px 28px 40px;
+  min-width: 0;
+}
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.dash-title {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.dash-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--slate-500);
+}
+
+.dash-section {
+  display: none;
+}
+
+.dash-section.active {
+  display: block;
+}
+
+.stats-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 125px 1fr 38px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.bar-track {
+  height: 14px;
+  background: var(--slate-100);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--blue-600);
+  border-radius: 3px;
+  transition: width 0.35s ease;
+}
+
+.btn-danger {
+  background: var(--red-50);
+  color: var(--red-600);
+  border-color: #f5c2c2;
+}
+
+.btn-danger:hover {
+  background: var(--red-600);
+  color: var(--white);
+  border-color: var(--red-600);
+}
+
+.btn-success {
+  background: var(--green-50);
+  color: var(--green-700);
+  border-color: #b9e6c9;
+}
+
+.btn-success:hover {
+  background: var(--green-700);
+  color: var(--white);
+  border-color: var(--green-700);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 33, 61, 0.54);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 48px rgba(6, 33, 61, 0.28);
+  overflow: hidden;
+}
+
+.modal-dialog.wide {
+  max-width: 900px;
+}
+
+.modal-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--slate-50);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--slate-500);
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.modal-foot {
+  padding: 12px 20px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--slate-50);
+}
+
+/* Schedule editor matrix */
+.sched-row {
+  display: grid;
+  grid-template-columns: 112px 72px 1fr 1fr 1fr 1fr 78px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--slate-100);
+  font-size: 0.81rem;
+}
+
+.sched-row.hdr {
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.thumb-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--slate-200);
+  background: var(--slate-100);
+}
+
+.toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: var(--blue-900);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid #7dd3fc;
+}
+
+.toast.error {
+  background: #7f1d1d;
+  border-left-color: #fca5a5;
+}
+
+.alert-danger {
+  background: var(--red-50);
+  border-color: #f5c2c2;
+  color: var(--red-600);
+}
+
+.badge-danger {
+  background: var(--red-50);
+  color: var(--red-600);
+}
+
+@media (max-width: 960px) {
+  .dash-shell {
+    grid-template-columns: 1fr;
+  }
+  .dash-sidebar {
+    padding: 10px 0;
+  }
+  .dash-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .dash-nav button,
+  .dash-nav a {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 9px 12px;
+    width: auto;
+  }
+  .dash-nav button.active {
+    border-left-color: transparent;
+    border-bottom-color: #7dd3fc;
+  }
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+  .doctor-card-lg {
+    grid-template-columns: 1fr;
+  }
+  .doctor-card-lg .doctor-photo-wrap {
+    height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .sched-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
